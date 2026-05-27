@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Light‑mode tokens (default) ─────────────────────────── */
+:root {
+  --bg-base: #f5f6f8;
+  --bg-raised: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-raised: #f8f9fb;
+  --bg-subtle: rgba(0, 0, 0, 0.04);
+  --bg-faint: rgba(0, 0, 0, 0.025);
+  --text-primary: #111827;
+  --text-secondary: #374151;
+  --text-muted: #6b7280;
+  --text-dim: #9ca3af;
+  --border-subtle: rgba(0, 0, 0, 0.06);
+  --border-default: rgba(0, 0, 0, 0.10);
+  --grid-line: rgba(0, 0, 0, 0.05);
+  --shadow-color: rgba(0, 0, 0, 0.08);
+  --glow-violet: rgba(139, 92, 246, 0.10);
+  --glow-cyan: rgba(34, 211, 238, 0.06);
+}
+
+/* ── Dark‑mode tokens ────────────────────────────────────── */
+.dark {
+  --bg-base: #07080d;
+  --bg-raised: #0c0d12;
+  --bg-card: #12141c;
+  --bg-card-raised: #161822;
+  --bg-subtle: rgba(255, 255, 255, 0.05);
+  --bg-faint: rgba(255, 255, 255, 0.02);
+  --text-primary: #ffffff;
+  --text-secondary: #d4d4d8;
+  --text-muted: #a1a1aa;
+  --text-dim: #71717a;
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  --border-default: rgba(255, 255, 255, 0.10);
+  --grid-line: rgba(255, 255, 255, 0.03);
+  --shadow-color: rgba(0, 0, 0, 0.20);
+  --glow-violet: rgba(139, 92, 246, 0.20);
+  --glow-cyan: rgba(34, 211, 238, 0.10);
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-accent: #8b5cf6;
+  --color-accent-cyan: #22d3ee;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply m-0 min-h-svh font-sans antialiased;
+    background-color: var(--bg-base);
+    color: var(--text-secondary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  #root {
+    @apply min-h-svh w-full max-w-none border-0 text-left;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-duration: 0.2s;
+    transition-timing-function: ease;
+  }
+}
